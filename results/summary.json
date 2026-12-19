@@ -1,0 +1,1598 @@
+{
+  "data": {
+    "rows_raw": 30000,
+    "rows_after_age_filter": 25423,
+    "rows_removed": 4577,
+    "n_train": 17796,
+    "n_val": 3813,
+    "n_test": 3814,
+    "class_counts_all": {
+      "Low": 8828,
+      "Moderate": 12226,
+      "High": 4369
+    },
+    "class_share_all": {
+      "Low": 0.347244621012469,
+      "Moderate": 0.48090311922275103,
+      "High": 0.1718522597647799
+    },
+    "class_counts_train": {
+      "Low": 6180,
+      "Moderate": 8558,
+      "High": 3058
+    },
+    "missing_symptom_rate": 0.06200550106826639,
+    "missing_vital_rate": {
+      "temperature_c": 0.22692050505447822,
+      "resp_rate": 0.2313259646776541,
+      "spo2": 0.22943791055343588
+    },
+    "n_diseases": 21,
+    "n_symptoms": 41,
+    "age_group_share": {
+      "5-12 years": 0.4373,
+      "1-4 years": 0.4004,
+      "<1 year": 0.1623
+    },
+    "sex_share": {
+      "M": 0.518,
+      "F": 0.482
+    },
+    "pathology_by_risk": {
+      "Low": [
+        "Allergic rhinitis",
+        "Common cold",
+        "Conjunctivitis",
+        "Eczema flare",
+        "Mild indigestion",
+        "Tension headache",
+        "Viral pharyngitis"
+      ],
+      "Moderate": [
+        "Acute bronchitis",
+        "Acute otitis media",
+        "Asthma exacerbation",
+        "Chickenpox",
+        "Gastroenteritis",
+        "Influenza",
+        "Strep throat",
+        "Urinary tract infection"
+      ],
+      "High": [
+        "Anaphylaxis",
+        "Bronchiolitis",
+        "Croup",
+        "Epiglottitis",
+        "Pneumonia",
+        "Whooping cough"
+      ]
+    }
+  },
+  "preprocessing": {
+    "table": [
+      {
+        "strategy": "S1: raw features, no imbalance handling",
+        "model": "Logistic Regression",
+        "val_accuracy": 0.8484,
+        "val_high_recall": 0.8015,
+        "val_macro_f1": 0.8452
+      },
+      {
+        "strategy": "S1: raw features, no imbalance handling",
+        "model": "Random Forest",
+        "val_accuracy": 0.8864,
+        "val_high_recall": 0.8748,
+        "val_macro_f1": 0.8878
+      },
+      {
+        "strategy": "S2: + derived features",
+        "model": "Logistic Regression",
+        "val_accuracy": 0.8558,
+        "val_high_recall": 0.8061,
+        "val_macro_f1": 0.8521
+      },
+      {
+        "strategy": "S2: + derived features",
+        "model": "Random Forest",
+        "val_accuracy": 0.8883,
+        "val_high_recall": 0.8687,
+        "val_macro_f1": 0.8893
+      },
+      {
+        "strategy": "S3: + derived + class weights",
+        "model": "Logistic Regression",
+        "val_accuracy": 0.8482,
+        "val_high_recall": 0.8809,
+        "val_macro_f1": 0.8453
+      },
+      {
+        "strategy": "S3: + derived + class weights",
+        "model": "Random Forest",
+        "val_accuracy": 0.8896,
+        "val_high_recall": 0.8992,
+        "val_macro_f1": 0.8899
+      },
+      {
+        "strategy": "S4: + derived + oversampling",
+        "model": "Logistic Regression",
+        "val_accuracy": 0.8508,
+        "val_high_recall": 0.8489,
+        "val_macro_f1": 0.8464
+      },
+      {
+        "strategy": "S4: + derived + oversampling",
+        "model": "Random Forest",
+        "val_accuracy": 0.8919,
+        "val_high_recall": 0.8962,
+        "val_macro_f1": 0.8929
+      }
+    ],
+    "mean_by_strategy": [
+      {
+        "strategy": "S1: raw features, no imbalance handling",
+        "val_accuracy": 0.8674,
+        "val_high_recall": 0.8382,
+        "val_macro_f1": 0.8665,
+        "score": 0.8523
+      },
+      {
+        "strategy": "S2: + derived features",
+        "val_accuracy": 0.872,
+        "val_high_recall": 0.8374,
+        "val_macro_f1": 0.8707,
+        "score": 0.8541
+      },
+      {
+        "strategy": "S3: + derived + class weights",
+        "val_accuracy": 0.8689,
+        "val_high_recall": 0.8901,
+        "val_macro_f1": 0.8676,
+        "score": 0.8789
+      },
+      {
+        "strategy": "S4: + derived + oversampling",
+        "val_accuracy": 0.8714,
+        "val_high_recall": 0.8725,
+        "val_macro_f1": 0.8697,
+        "score": 0.8711
+      }
+    ],
+    "selected": "S3: + derived + class weights",
+    "selected_config": {
+      "derive": true,
+      "imbalance": "class_weight"
+    }
+  },
+  "models": {
+    "Logistic Regression": {
+      "best_params": {
+        "C": 0.1
+      },
+      "search": {
+        "cv_f1_mean": 0.8408910205691212,
+        "cv_f1_sd": 0.006388527416905517,
+        "n_candidates": 5
+      },
+      "times": {
+        "tuning_s": 4.719691262999959,
+        "fit_s": 0.19416042099987862
+      },
+      "threshold": 0.25,
+      "latency": {
+        "mean_s": 0.03206408319999582,
+        "p95_s": 0.03784897249988717,
+        "max_s": 0.04552078699998674
+      },
+      "val": {
+        "accuracy": 0.8240230789404668,
+        "macro_f1": 0.8182151332508288,
+        "high_recall": 0.9450381679389313,
+        "high_precision": 0.6663078579117331,
+        "high_f1": 0.7815656565656566,
+        "confusion_matrix": [
+          [
+            1136,
+            119,
+            69
+          ],
+          [
+            206,
+            1387,
+            241
+          ],
+          [
+            11,
+            25,
+            619
+          ]
+        ],
+        "precision_Low": 0.8396156688839616,
+        "recall_Low": 0.8580060422960725,
+        "f1_Low": 0.8487112439297722,
+        "precision_Moderate": 0.9059438275636839,
+        "recall_Moderate": 0.7562704471101418,
+        "f1_Moderate": 0.8243684992570579,
+        "precision_High": 0.6663078579117331,
+        "recall_High": 0.9450381679389313,
+        "f1_High": 0.7815656565656566
+      },
+      "test_default_rule": {
+        "accuracy": 0.8471421080230729,
+        "macro_f1": 0.8458488208348736,
+        "high_recall": 0.8887195121951219,
+        "high_precision": 0.7953615279672579,
+        "high_f1": 0.8394528437724982,
+        "confusion_matrix": [
+          [
+            1146,
+            148,
+            30
+          ],
+          [
+            212,
+            1502,
+            120
+          ],
+          [
+            13,
+            60,
+            583
+          ]
+        ],
+        "precision_Low": 0.8358862144420132,
+        "recall_Low": 0.8655589123867069,
+        "f1_Low": 0.8504638218923933,
+        "precision_Moderate": 0.8783625730994152,
+        "recall_Moderate": 0.8189749182115594,
+        "f1_Moderate": 0.8476297968397292,
+        "precision_High": 0.7953615279672579,
+        "recall_High": 0.8887195121951219,
+        "f1_High": 0.8394528437724982
+      },
+      "test": {
+        "accuracy": 0.8214472994231777,
+        "macro_f1": 0.8167957538992846,
+        "high_recall": 0.9435975609756098,
+        "high_precision": 0.6742919389978214,
+        "high_f1": 0.7865311308767471,
+        "confusion_matrix": [
+          [
+            1120,
+            138,
+            66
+          ],
+          [
+            207,
+            1394,
+            233
+          ],
+          [
+            5,
+            32,
+            619
+          ]
+        ],
+        "precision_Low": 0.8408408408408409,
+        "recall_Low": 0.8459214501510574,
+        "f1_Low": 0.8433734939759037,
+        "precision_Moderate": 0.8913043478260869,
+        "recall_Moderate": 0.7600872410032715,
+        "f1_Moderate": 0.8204826368452031,
+        "precision_High": 0.6742919389978214,
+        "recall_High": 0.9435975609756098,
+        "f1_High": 0.7865311308767471
+      },
+      "cv5": {
+        "accuracy": [
+          0.8156891217391579,
+          0.00783433664405219
+        ],
+        "high_recall": [
+          0.9421204924959617,
+          0.009774419214498916
+        ],
+        "macro_f1": [
+          0.8104093087938405,
+          0.007738269102388345
+        ]
+      },
+      "interpretability": 5,
+      "constraints_val": {
+        "recall_ok": true,
+        "accuracy_ok": false,
+        "latency_ok": true
+      },
+      "constraints_test": {
+        "recall_ok": true,
+        "accuracy_ok": false,
+        "latency_ok": true
+      }
+    },
+    "Decision Tree": {
+      "best_params": {
+        "criterion": "gini",
+        "max_depth": 14,
+        "min_samples_leaf": 1
+      },
+      "search": {
+        "cv_f1_mean": 0.824826376227348,
+        "cv_f1_sd": 0.006948325172670983,
+        "n_candidates": 30
+      },
+      "times": {
+        "tuning_s": 12.49471692599991,
+        "fit_s": 0.16696843800013994
+      },
+      "threshold": 0.06,
+      "latency": {
+        "mean_s": 0.027721246680007427,
+        "p95_s": 0.029852283999923655,
+        "max_s": 0.031720881000183
+      },
+      "val": {
+        "accuracy": 0.7862575399947548,
+        "macro_f1": 0.7728100786244436,
+        "high_recall": 0.867175572519084,
+        "high_precision": 0.56071076011846,
+        "high_f1": 0.6810551558752997,
+        "confusion_matrix": [
+          [
+            1128,
+            94,
+            102
+          ],
+          [
+            189,
+            1302,
+            343
+          ],
+          [
+            23,
+            64,
+            568
+          ]
+        ],
+        "precision_Low": 0.8417910447761194,
+        "recall_Low": 0.851963746223565,
+        "f1_Low": 0.8468468468468469,
+        "precision_Moderate": 0.8917808219178082,
+        "recall_Moderate": 0.7099236641221374,
+        "f1_Moderate": 0.7905282331511839,
+        "precision_High": 0.56071076011846,
+        "recall_High": 0.867175572519084,
+        "f1_High": 0.6810551558752997
+      },
+      "test_default_rule": {
+        "accuracy": 0.8358678552700577,
+        "macro_f1": 0.8346291372697253,
+        "high_recall": 0.8597560975609756,
+        "high_precision": 0.8080229226361032,
+        "high_f1": 0.8330871491875923,
+        "confusion_matrix": [
+          [
+            1097,
+            192,
+            35
+          ],
+          [
+            208,
+            1527,
+            99
+          ],
+          [
+            19,
+            73,
+            564
+          ]
+        ],
+        "precision_Low": 0.8285498489425982,
+        "recall_Low": 0.8285498489425982,
+        "f1_Low": 0.8285498489425982,
+        "precision_Moderate": 0.8521205357142857,
+        "recall_Moderate": 0.8326063249727372,
+        "f1_Moderate": 0.8422504136789851,
+        "precision_High": 0.8080229226361032,
+        "recall_High": 0.8597560975609756,
+        "f1_High": 0.8330871491875923
+      },
+      "test": {
+        "accuracy": 0.7784478238070267,
+        "macro_f1": 0.7673239011154017,
+        "high_recall": 0.8978658536585366,
+        "high_precision": 0.560418648905804,
+        "high_f1": 0.690099589923843,
+        "confusion_matrix": [
+          [
+            1086,
+            109,
+            129
+          ],
+          [
+            207,
+            1294,
+            333
+          ],
+          [
+            18,
+            49,
+            589
+          ]
+        ],
+        "precision_Low": 0.8283752860411899,
+        "recall_Low": 0.8202416918429003,
+        "f1_Low": 0.8242884250474384,
+        "precision_Moderate": 0.8911845730027548,
+        "recall_Moderate": 0.7055616139585605,
+        "f1_Moderate": 0.7875836883749239,
+        "precision_High": 0.560418648905804,
+        "recall_High": 0.8978658536585366,
+        "f1_High": 0.690099589923843
+      },
+      "cv5": {
+        "accuracy": [
+          0.7795573494637743,
+          0.012480632173042691
+        ],
+        "high_recall": [
+          0.8440133500208594,
+          0.007757692952337463
+        ],
+        "macro_f1": [
+          0.7661513382182746,
+          0.01291476472461753
+        ]
+      },
+      "interpretability": 5,
+      "constraints_val": {
+        "recall_ok": false,
+        "accuracy_ok": false,
+        "latency_ok": true
+      },
+      "constraints_test": {
+        "recall_ok": false,
+        "accuracy_ok": false,
+        "latency_ok": true
+      }
+    },
+    "Random Forest": {
+      "best_params": {
+        "n_estimators": 200,
+        "min_samples_leaf": 3,
+        "max_features": 0.3,
+        "max_depth": 20
+      },
+      "search": {
+        "cv_f1_mean": 0.8736762698034809,
+        "cv_f1_sd": 0.0036791656323701192,
+        "n_candidates": 6
+      },
+      "times": {
+        "tuning_s": 40.83290762299998,
+        "fit_s": 2.688365861000193
+      },
+      "threshold": 0.28,
+      "latency": {
+        "mean_s": 0.10003189415999714,
+        "p95_s": 0.11355433669996273,
+        "max_s": 0.11928360399997473
+      },
+      "val": {
+        "accuracy": 0.8604773144505639,
+        "macro_f1": 0.8555398046048754,
+        "high_recall": 0.9404580152671755,
+        "high_precision": 0.7421686746987952,
+        "high_f1": 0.8296296296296296,
+        "confusion_matrix": [
+          [
+            1162,
+            111,
+            51
+          ],
+          [
+            168,
+            1503,
+            163
+          ],
+          [
+            9,
+            30,
+            616
+          ]
+        ],
+        "precision_Low": 0.8678117998506348,
+        "recall_Low": 0.877643504531722,
+        "f1_Low": 0.8726999624483665,
+        "precision_Moderate": 0.9142335766423357,
+        "recall_Moderate": 0.8195201744820065,
+        "f1_Moderate": 0.8642898217366303,
+        "precision_High": 0.7421686746987952,
+        "recall_High": 0.9404580152671755,
+        "f1_High": 0.8296296296296296
+      },
+      "test_default_rule": {
+        "accuracy": 0.8702149973780807,
+        "macro_f1": 0.8697376843345918,
+        "high_recall": 0.9054878048780488,
+        "high_precision": 0.8354430379746836,
+        "high_f1": 0.8690563277249451,
+        "confusion_matrix": [
+          [
+            1161,
+            138,
+            25
+          ],
+          [
+            178,
+            1564,
+            92
+          ],
+          [
+            14,
+            48,
+            594
+          ]
+        ],
+        "precision_Low": 0.8580931263858093,
+        "recall_Low": 0.8768882175226587,
+        "f1_Low": 0.8673888681359732,
+        "precision_Moderate": 0.8937142857142857,
+        "recall_Moderate": 0.8527808069792803,
+        "f1_Moderate": 0.8727678571428571,
+        "precision_High": 0.8354430379746836,
+        "recall_High": 0.9054878048780488,
+        "f1_High": 0.8690563277249451
+      },
+      "test": {
+        "accuracy": 0.8557944415312009,
+        "macro_f1": 0.8523589571130183,
+        "high_recall": 0.9466463414634146,
+        "high_precision": 0.7446043165467626,
+        "high_f1": 0.8335570469798658,
+        "confusion_matrix": [
+          [
+            1146,
+            130,
+            48
+          ],
+          [
+            172,
+            1497,
+            165
+          ],
+          [
+            5,
+            30,
+            621
+          ]
+        ],
+        "precision_Low": 0.8662131519274376,
+        "recall_Low": 0.8655589123867069,
+        "f1_Low": 0.8658859085757461,
+        "precision_Moderate": 0.9034399517199758,
+        "recall_Moderate": 0.8162486368593239,
+        "f1_Moderate": 0.8576339157834432,
+        "precision_High": 0.7446043165467626,
+        "recall_High": 0.9466463414634146,
+        "f1_High": 0.8335570469798658
+      },
+      "cv5": {
+        "accuracy": [
+          0.8533374795975387,
+          0.004544889666526829
+        ],
+        "high_recall": [
+          0.9388466352170983,
+          0.007515018406487171
+        ],
+        "macro_f1": [
+          0.8481965101791736,
+          0.004545944180750413
+        ]
+      },
+      "interpretability": 3,
+      "constraints_val": {
+        "recall_ok": true,
+        "accuracy_ok": true,
+        "latency_ok": true
+      },
+      "constraints_test": {
+        "recall_ok": true,
+        "accuracy_ok": true,
+        "latency_ok": true
+      }
+    },
+    "SVM (RBF)": {
+      "best_params": {
+        "gamma": "scale",
+        "C": 3
+      },
+      "search": {
+        "cv_f1_mean": 0.8694678236352263,
+        "cv_f1_sd": 0.008269264389838252,
+        "n_candidates": 6
+      },
+      "times": {
+        "tuning_s": 5.184586524999986,
+        "fit_s": 39.64231116499991
+      },
+      "threshold": 0.22,
+      "latency": {
+        "mean_s": 0.034755169319987546,
+        "p95_s": 0.039338959100120974,
+        "max_s": 0.04728442600003291
+      },
+      "val": {
+        "accuracy": 0.8864411224757409,
+        "macro_f1": 0.8848296600357962,
+        "high_recall": 0.9419847328244275,
+        "high_precision": 0.8259705488621151,
+        "high_f1": 0.8801711840228246,
+        "confusion_matrix": [
+          [
+            1159,
+            126,
+            39
+          ],
+          [
+            139,
+            1604,
+            91
+          ],
+          [
+            4,
+            34,
+            617
+          ]
+        ],
+        "precision_Low": 0.8901689708141322,
+        "recall_Low": 0.8753776435045317,
+        "f1_Low": 0.8827113480578828,
+        "precision_Moderate": 0.909297052154195,
+        "recall_Moderate": 0.8745910577971646,
+        "f1_Moderate": 0.8916064480266815,
+        "precision_High": 0.8259705488621151,
+        "recall_High": 0.9419847328244275,
+        "f1_High": 0.8801711840228246
+      },
+      "test_default_rule": {
+        "accuracy": 0.8880440482433141,
+        "macro_f1": 0.8880793671969118,
+        "high_recall": 0.8795731707317073,
+        "high_precision": 0.9043887147335423,
+        "high_f1": 0.8918083462132921,
+        "confusion_matrix": [
+          [
+            1158,
+            152,
+            14
+          ],
+          [
+            135,
+            1652,
+            47
+          ],
+          [
+            15,
+            64,
+            577
+          ]
+        ],
+        "precision_Low": 0.8853211009174312,
+        "recall_Low": 0.8746223564954683,
+        "f1_Low": 0.8799392097264438,
+        "precision_Moderate": 0.8843683083511777,
+        "recall_Moderate": 0.9007633587786259,
+        "f1_Moderate": 0.8924905456509995,
+        "precision_High": 0.9043887147335423,
+        "recall_High": 0.8795731707317073,
+        "f1_High": 0.8918083462132921
+      },
+      "test": {
+        "accuracy": 0.8841111693759832,
+        "macro_f1": 0.8831313195837561,
+        "high_recall": 0.9314024390243902,
+        "high_precision": 0.8381344307270233,
+        "high_f1": 0.8823104693140794,
+        "confusion_matrix": [
+          [
+            1147,
+            146,
+            31
+          ],
+          [
+            133,
+            1614,
+            87
+          ],
+          [
+            10,
+            35,
+            611
+          ]
+        ],
+        "precision_Low": 0.8891472868217054,
+        "recall_Low": 0.8663141993957704,
+        "f1_Low": 0.8775822494261668,
+        "precision_Moderate": 0.8991643454038997,
+        "recall_Moderate": 0.8800436205016358,
+        "f1_Moderate": 0.8895012400110223,
+        "precision_High": 0.8381344307270233,
+        "recall_High": 0.9314024390243902,
+        "f1_High": 0.8823104693140794
+      },
+      "cv5": {
+        "accuracy": [
+          0.8668333333333333,
+          0.007553512795749758
+        ],
+        "high_recall": [
+          0.9262980160405234,
+          0.018204736889718104
+        ],
+        "macro_f1": [
+          0.8640030913403447,
+          0.007536195900705203
+        ]
+      },
+      "interpretability": 2,
+      "constraints_val": {
+        "recall_ok": true,
+        "accuracy_ok": true,
+        "latency_ok": true
+      },
+      "constraints_test": {
+        "recall_ok": true,
+        "accuracy_ok": true,
+        "latency_ok": true
+      }
+    },
+    "KNN": {
+      "best_params": {
+        "n_neighbors": 9,
+        "p": 1,
+        "weights": "distance"
+      },
+      "search": {
+        "cv_f1_mean": 0.8469538338078252,
+        "cv_f1_sd": 0.002277137950158828,
+        "n_candidates": 20
+      },
+      "times": {
+        "tuning_s": 48.16411483000002,
+        "fit_s": 0.06553283600010218
+      },
+      "threshold": 0.1,
+      "latency": {
+        "mean_s": 0.037537899219989866,
+        "p95_s": 0.04676044985000089,
+        "max_s": 0.060621724999919024
+      },
+      "val": {
+        "accuracy": 0.8124836087070548,
+        "macro_f1": 0.8032605396227849,
+        "high_recall": 0.9496183206106871,
+        "high_precision": 0.6176762661370407,
+        "high_f1": 0.7484957882069796,
+        "confusion_matrix": [
+          [
+            1070,
+            130,
+            124
+          ],
+          [
+            167,
+            1406,
+            261
+          ],
+          [
+            8,
+            25,
+            622
+          ]
+        ],
+        "precision_Low": 0.8594377510040161,
+        "recall_Low": 0.8081570996978852,
+        "f1_Low": 0.833008952899961,
+        "precision_Moderate": 0.9007046764894299,
+        "recall_Moderate": 0.7666303162486369,
+        "f1_Moderate": 0.8282768777614139,
+        "precision_High": 0.6176762661370407,
+        "recall_High": 0.9496183206106871,
+        "f1_High": 0.7484957882069796
+      },
+      "test_default_rule": {
+        "accuracy": 0.8474042999475616,
+        "macro_f1": 0.8409447381250703,
+        "high_recall": 0.7332317073170732,
+        "high_precision": 0.9321705426356589,
+        "high_f1": 0.8208191126279863,
+        "confusion_matrix": [
+          [
+            1146,
+            168,
+            10
+          ],
+          [
+            204,
+            1605,
+            25
+          ],
+          [
+            44,
+            131,
+            481
+          ]
+        ],
+        "precision_Low": 0.8220946915351507,
+        "recall_Low": 0.8655589123867069,
+        "f1_Low": 0.8432671081677704,
+        "precision_Moderate": 0.8429621848739496,
+        "recall_Moderate": 0.8751363140676118,
+        "f1_Moderate": 0.8587479935794543,
+        "precision_High": 0.9321705426356589,
+        "recall_High": 0.7332317073170732,
+        "f1_High": 0.8208191126279863
+      },
+      "test": {
+        "accuracy": 0.7952281069743052,
+        "macro_f1": 0.7850219985298867,
+        "high_recall": 0.9283536585365854,
+        "high_precision": 0.5884057971014492,
+        "high_f1": 0.7202838557066824,
+        "confusion_matrix": [
+          [
+            1053,
+            138,
+            133
+          ],
+          [
+            170,
+            1371,
+            293
+          ],
+          [
+            11,
+            36,
+            609
+          ]
+        ],
+        "precision_Low": 0.853322528363047,
+        "recall_Low": 0.7953172205438066,
+        "f1_Low": 0.8232994526974199,
+        "precision_Moderate": 0.887378640776699,
+        "recall_Moderate": 0.747546346782988,
+        "f1_Moderate": 0.8114826871855578,
+        "precision_High": 0.5884057971014492,
+        "recall_High": 0.9283536585365854,
+        "f1_High": 0.7202838557066824
+      },
+      "cv5": {
+        "accuracy": [
+          0.8050684133593895,
+          0.00393813447687377
+        ],
+        "high_recall": [
+          0.9444070044820982,
+          0.005676212937091548
+        ],
+        "macro_f1": [
+          0.7957894781102601,
+          0.004052500849100055
+        ]
+      },
+      "interpretability": 2,
+      "constraints_val": {
+        "recall_ok": true,
+        "accuracy_ok": false,
+        "latency_ok": true
+      },
+      "constraints_test": {
+        "recall_ok": true,
+        "accuracy_ok": false,
+        "latency_ok": true
+      }
+    }
+  },
+  "selection": {
+    "rule": "Among models meeting all three constraints on the validation split, choose the highest macro-F1; if several are within 0.5 points, prefer the more interpretable model.",
+    "candidates_meeting_constraints": [
+      "Random Forest",
+      "SVM (RBF)"
+    ],
+    "final_model": "SVM (RBF)"
+  },
+  "importance_top15": [
+    {
+      "feature": "resp_rate",
+      "label": "Breathing rate",
+      "importance": 0.1001,
+      "std": 0.0065
+    },
+    {
+      "feature": "spo2",
+      "label": "Oxygen saturation (SpO2)",
+      "importance": 0.0812,
+      "std": 0.003
+    },
+    {
+      "feature": "temperature_c",
+      "label": "Body temperature",
+      "importance": 0.064,
+      "std": 0.0039
+    },
+    {
+      "feature": "age_years",
+      "label": "Age",
+      "importance": 0.0572,
+      "std": 0.0019
+    },
+    {
+      "feature": "cough",
+      "label": "Cough",
+      "importance": 0.0281,
+      "std": 0.0015
+    },
+    {
+      "feature": "nasal_congestion",
+      "label": "Blocked nose",
+      "importance": 0.0254,
+      "std": 0.0019
+    },
+    {
+      "feature": "wheezing",
+      "label": "Wheezing",
+      "importance": 0.0223,
+      "std": 0.0027
+    },
+    {
+      "feature": "fever",
+      "label": "Fever",
+      "importance": 0.0181,
+      "std": 0.0031
+    },
+    {
+      "feature": "sneezing",
+      "label": "Sneezing",
+      "importance": 0.0167,
+      "std": 0.0021
+    },
+    {
+      "feature": "difficulty_breathing",
+      "label": "Difficulty breathing",
+      "importance": 0.014,
+      "std": 0.0017
+    },
+    {
+      "feature": "sore_throat",
+      "label": "Sore throat",
+      "importance": 0.013,
+      "std": 0.002
+    },
+    {
+      "feature": "ear_pain",
+      "label": "Ear pain",
+      "importance": 0.0123,
+      "std": 0.0012
+    },
+    {
+      "feature": "vomiting",
+      "label": "Vomiting",
+      "importance": 0.0121,
+      "std": 0.002
+    },
+    {
+      "feature": "abdominal_pain",
+      "label": "Abdominal pain",
+      "importance": 0.0111,
+      "std": 0.0018
+    },
+    {
+      "feature": "diarrhea",
+      "label": "Diarrhea",
+      "importance": 0.0095,
+      "std": 0.0014
+    }
+  ],
+  "local_examples": [
+    {
+      "actual": "High",
+      "predicted": "High",
+      "age": 0.21,
+      "symptoms": [
+        "Fever",
+        "Difficulty breathing",
+        "Vomiting"
+      ],
+      "probabilities": {
+        "Low": 0.0003188374205398961,
+        "Moderate": 0.010744818167587378,
+        "High": 0.9889363444118728
+      },
+      "explanation": [
+        {
+          "feature": "spo2",
+          "text": "Oxygen saturation (SpO2): 94 %",
+          "contribution": 0.6710387575962572
+        },
+        {
+          "feature": "difficulty_breathing",
+          "text": "Difficulty breathing",
+          "contribution": 0.05089786849147697
+        },
+        {
+          "feature": "vomiting",
+          "text": "Vomiting",
+          "contribution": 0.0015415286296540515
+        }
+      ]
+    },
+    {
+      "actual": "Moderate",
+      "predicted": "Moderate",
+      "age": 1.25,
+      "symptoms": [
+        "Diarrhea",
+        "Abdominal pain",
+        "Irritability / unusual crying"
+      ],
+      "probabilities": {
+        "Low": 0.20524256646338412,
+        "Moderate": 0.792766621429387,
+        "High": 0.001990812107228623
+      },
+      "explanation": [
+        {
+          "feature": "irritability",
+          "text": "Irritability / unusual crying",
+          "contribution": 0.4803385500007175
+        },
+        {
+          "feature": "diarrhea",
+          "text": "Diarrhea",
+          "contribution": 0.25283482121854933
+        }
+      ]
+    },
+    {
+      "actual": "Low",
+      "predicted": "Low",
+      "age": 5.04,
+      "symptoms": [
+        "Runny nose",
+        "Skin rash",
+        "Dry, itchy skin patches",
+        "Red eye",
+        "Irritability / unusual crying"
+      ],
+      "probabilities": {
+        "Low": 0.9015379522076709,
+        "Moderate": 0.09751808401879289,
+        "High": 0.0009439637735359947
+      },
+      "explanation": [
+        {
+          "feature": "dry_itchy_skin",
+          "text": "Dry, itchy skin patches",
+          "contribution": 0.26281552423281945
+        },
+        {
+          "feature": "red_eye",
+          "text": "Red eye",
+          "contribution": 0.10238973065265111
+        },
+        {
+          "feature": "resp_rate",
+          "text": "Breathing rate: 19 breaths/min",
+          "contribution": 0.0044691184478311
+        }
+      ]
+    }
+  ],
+  "bias": {
+    "baseline_table": [
+      {
+        "attribute": "sex",
+        "group": "F",
+        "n": 1892,
+        "n_high": 321,
+        "accuracy": 0.8832,
+        "high_recall": 0.9283,
+        "high_f1": 0.8778,
+        "macro_f1": 0.8823
+      },
+      {
+        "attribute": "sex",
+        "group": "M",
+        "n": 1922,
+        "n_high": 335,
+        "accuracy": 0.885,
+        "high_recall": 0.9343,
+        "high_f1": 0.8867,
+        "macro_f1": 0.8835
+      },
+      {
+        "attribute": "age_group",
+        "group": "1-4 years",
+        "n": 1574,
+        "n_high": 338,
+        "accuracy": 0.8964,
+        "high_recall": 0.9438,
+        "high_f1": 0.905,
+        "macro_f1": 0.8948
+      },
+      {
+        "attribute": "age_group",
+        "group": "5-12 years",
+        "n": 1602,
+        "n_high": 142,
+        "accuracy": 0.887,
+        "high_recall": 0.8803,
+        "high_f1": 0.8532,
+        "macro_f1": 0.8781
+      },
+      {
+        "attribute": "age_group",
+        "group": "<1 year",
+        "n": 638,
+        "n_high": 176,
+        "accuracy": 0.8464,
+        "high_recall": 0.9489,
+        "high_f1": 0.863,
+        "macro_f1": 0.8471
+      }
+    ],
+    "baseline_gaps": [
+      {
+        "attribute": "age_group",
+        "metric": "accuracy",
+        "lowest_group": "<1 year",
+        "highest_group": "1-4 years",
+        "gap": 0.05,
+        "flag": true
+      },
+      {
+        "attribute": "age_group",
+        "metric": "high_recall",
+        "lowest_group": "5-12 years",
+        "highest_group": "<1 year",
+        "gap": 0.0686,
+        "flag": true
+      },
+      {
+        "attribute": "age_group",
+        "metric": "high_f1",
+        "lowest_group": "5-12 years",
+        "highest_group": "1-4 years",
+        "gap": 0.0517,
+        "flag": true
+      },
+      {
+        "attribute": "age_group",
+        "metric": "macro_f1",
+        "lowest_group": "<1 year",
+        "highest_group": "1-4 years",
+        "gap": 0.0477,
+        "flag": false
+      },
+      {
+        "attribute": "sex",
+        "metric": "accuracy",
+        "lowest_group": "F",
+        "highest_group": "M",
+        "gap": 0.0018,
+        "flag": false
+      },
+      {
+        "attribute": "sex",
+        "metric": "high_recall",
+        "lowest_group": "F",
+        "highest_group": "M",
+        "gap": 0.006,
+        "flag": false
+      },
+      {
+        "attribute": "sex",
+        "metric": "high_f1",
+        "lowest_group": "F",
+        "highest_group": "M",
+        "gap": 0.0089,
+        "flag": false
+      },
+      {
+        "attribute": "sex",
+        "metric": "macro_f1",
+        "lowest_group": "F",
+        "highest_group": "M",
+        "gap": 0.0012,
+        "flag": false
+      }
+    ],
+    "baseline": {
+      "label": "Baseline (no mitigation)",
+      "table": [
+        {
+          "attribute": "sex",
+          "group": "F",
+          "n": 1892,
+          "n_high": 321,
+          "accuracy": 0.8832,
+          "high_recall": 0.9283,
+          "high_f1": 0.8778,
+          "macro_f1": 0.8823
+        },
+        {
+          "attribute": "sex",
+          "group": "M",
+          "n": 1922,
+          "n_high": 335,
+          "accuracy": 0.885,
+          "high_recall": 0.9343,
+          "high_f1": 0.8867,
+          "macro_f1": 0.8835
+        },
+        {
+          "attribute": "age_group",
+          "group": "1-4 years",
+          "n": 1574,
+          "n_high": 338,
+          "accuracy": 0.8964,
+          "high_recall": 0.9438,
+          "high_f1": 0.905,
+          "macro_f1": 0.8948
+        },
+        {
+          "attribute": "age_group",
+          "group": "5-12 years",
+          "n": 1602,
+          "n_high": 142,
+          "accuracy": 0.887,
+          "high_recall": 0.8803,
+          "high_f1": 0.8532,
+          "macro_f1": 0.8781
+        },
+        {
+          "attribute": "age_group",
+          "group": "<1 year",
+          "n": 638,
+          "n_high": 176,
+          "accuracy": 0.8464,
+          "high_recall": 0.9489,
+          "high_f1": 0.863,
+          "macro_f1": 0.8471
+        }
+      ],
+      "gaps": [
+        {
+          "attribute": "age_group",
+          "metric": "accuracy",
+          "lowest_group": "<1 year",
+          "highest_group": "1-4 years",
+          "gap": 0.05,
+          "flag": true
+        },
+        {
+          "attribute": "age_group",
+          "metric": "high_recall",
+          "lowest_group": "5-12 years",
+          "highest_group": "<1 year",
+          "gap": 0.0686,
+          "flag": true
+        },
+        {
+          "attribute": "age_group",
+          "metric": "high_f1",
+          "lowest_group": "5-12 years",
+          "highest_group": "1-4 years",
+          "gap": 0.0517,
+          "flag": true
+        },
+        {
+          "attribute": "age_group",
+          "metric": "macro_f1",
+          "lowest_group": "<1 year",
+          "highest_group": "1-4 years",
+          "gap": 0.0477,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "accuracy",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0018,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "high_recall",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.006,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "high_f1",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0089,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "macro_f1",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0012,
+          "flag": false
+        }
+      ],
+      "accuracy": 0.8841111693759832,
+      "high_recall": 0.9314024390243902,
+      "macro_f1": 0.8831313195837561,
+      "max_high_recall_gap": 0.06858194622279123
+    },
+    "mitigation_A": {
+      "label": "A: age-group balanced training",
+      "table": [
+        {
+          "attribute": "sex",
+          "group": "F",
+          "n": 1892,
+          "n_high": 321,
+          "accuracy": 0.8768,
+          "high_recall": 0.9283,
+          "high_f1": 0.8752,
+          "macro_f1": 0.8767
+        },
+        {
+          "attribute": "sex",
+          "group": "M",
+          "n": 1922,
+          "n_high": 335,
+          "accuracy": 0.8809,
+          "high_recall": 0.9284,
+          "high_f1": 0.8873,
+          "macro_f1": 0.8803
+        },
+        {
+          "attribute": "age_group",
+          "group": "1-4 years",
+          "n": 1574,
+          "n_high": 338,
+          "accuracy": 0.892,
+          "high_recall": 0.9408,
+          "high_f1": 0.8983,
+          "macro_f1": 0.8901
+        },
+        {
+          "attribute": "age_group",
+          "group": "5-12 years",
+          "n": 1602,
+          "n_high": 142,
+          "accuracy": 0.8808,
+          "high_recall": 0.8732,
+          "high_f1": 0.8493,
+          "macro_f1": 0.8724
+        },
+        {
+          "attribute": "age_group",
+          "group": "<1 year",
+          "n": 638,
+          "n_high": 176,
+          "accuracy": 0.8417,
+          "high_recall": 0.9489,
+          "high_f1": 0.8743,
+          "macro_f1": 0.8433
+        }
+      ],
+      "gaps": [
+        {
+          "attribute": "age_group",
+          "metric": "accuracy",
+          "lowest_group": "<1 year",
+          "highest_group": "1-4 years",
+          "gap": 0.0503,
+          "flag": true
+        },
+        {
+          "attribute": "age_group",
+          "metric": "high_recall",
+          "lowest_group": "5-12 years",
+          "highest_group": "<1 year",
+          "gap": 0.0756,
+          "flag": true
+        },
+        {
+          "attribute": "age_group",
+          "metric": "high_f1",
+          "lowest_group": "5-12 years",
+          "highest_group": "1-4 years",
+          "gap": 0.049,
+          "flag": false
+        },
+        {
+          "attribute": "age_group",
+          "metric": "macro_f1",
+          "lowest_group": "<1 year",
+          "highest_group": "1-4 years",
+          "gap": 0.0467,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "accuracy",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.004,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "high_recall",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "high_f1",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0121,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "macro_f1",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0036,
+          "flag": false
+        }
+      ],
+      "accuracy": 0.8788673308862087,
+      "high_recall": 0.9283536585365854,
+      "macro_f1": 0.8786414393569225,
+      "max_high_recall_gap": 0.0756241997439181,
+      "threshold": 0.19
+    },
+    "mitigation_B": {
+      "label": "B: age-group-specific High-risk thresholds (lowered only where recall < target)",
+      "table": [
+        {
+          "attribute": "sex",
+          "group": "F",
+          "n": 1892,
+          "n_high": 321,
+          "accuracy": 0.8811,
+          "high_recall": 0.9346,
+          "high_f1": 0.8721,
+          "macro_f1": 0.8797
+        },
+        {
+          "attribute": "sex",
+          "group": "M",
+          "n": 1922,
+          "n_high": 335,
+          "accuracy": 0.8845,
+          "high_recall": 0.9403,
+          "high_f1": 0.8836,
+          "macro_f1": 0.8825
+        },
+        {
+          "attribute": "age_group",
+          "group": "1-4 years",
+          "n": 1574,
+          "n_high": 338,
+          "accuracy": 0.8971,
+          "high_recall": 0.9497,
+          "high_f1": 0.9042,
+          "macro_f1": 0.8951
+        },
+        {
+          "attribute": "age_group",
+          "group": "5-12 years",
+          "n": 1602,
+          "n_high": 142,
+          "accuracy": 0.8833,
+          "high_recall": 0.8944,
+          "high_f1": 0.8355,
+          "macro_f1": 0.8709
+        },
+        {
+          "attribute": "age_group",
+          "group": "<1 year",
+          "n": 638,
+          "n_high": 176,
+          "accuracy": 0.8464,
+          "high_recall": 0.9489,
+          "high_f1": 0.863,
+          "macro_f1": 0.8471
+        }
+      ],
+      "gaps": [
+        {
+          "attribute": "age_group",
+          "metric": "accuracy",
+          "lowest_group": "<1 year",
+          "highest_group": "1-4 years",
+          "gap": 0.0507,
+          "flag": true
+        },
+        {
+          "attribute": "age_group",
+          "metric": "high_recall",
+          "lowest_group": "5-12 years",
+          "highest_group": "1-4 years",
+          "gap": 0.0553,
+          "flag": true
+        },
+        {
+          "attribute": "age_group",
+          "metric": "high_f1",
+          "lowest_group": "5-12 years",
+          "highest_group": "1-4 years",
+          "gap": 0.0687,
+          "flag": true
+        },
+        {
+          "attribute": "age_group",
+          "metric": "macro_f1",
+          "lowest_group": "<1 year",
+          "highest_group": "1-4 years",
+          "gap": 0.0479,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "accuracy",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0034,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "high_recall",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0057,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "high_f1",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0115,
+          "flag": false
+        },
+        {
+          "attribute": "sex",
+          "metric": "macro_f1",
+          "lowest_group": "F",
+          "highest_group": "M",
+          "gap": 0.0029,
+          "flag": false
+        }
+      ],
+      "accuracy": 0.8828002097535396,
+      "high_recall": 0.9375,
+      "macro_f1": 0.8813176317850241,
+      "max_high_recall_gap": 0.05533794482873566,
+      "thresholds": {
+        "1-4 years": 0.2,
+        "5-12 years": 0.17,
+        "<1 year": 0.22
+      }
+    }
+  },
+  "final_app_latency": {
+    "mean_s": 0.05829471500000712,
+    "p95_s": 0.06903899664989693,
+    "max_s": 0.07459725900002923
+  },
+  "runtime_minutes": 8.37311586115
+}

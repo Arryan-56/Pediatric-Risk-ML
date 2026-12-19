@@ -1,0 +1,48 @@
+{
+  "model": "SVM (RBF)",
+  "threshold": 0.22,
+  "constraints": {
+    "high_recall": 0.92,
+    "accuracy": 0.85,
+    "latency_s": 2.0
+  },
+  "test": {
+    "accuracy": 0.8841111693759832,
+    "macro_f1": 0.8831313195837561,
+    "high_recall": 0.9314024390243902,
+    "high_precision": 0.8381344307270233,
+    "high_f1": 0.8823104693140794,
+    "confusion_matrix": [
+      [
+        1147,
+        146,
+        31
+      ],
+      [
+        133,
+        1614,
+        87
+      ],
+      [
+        10,
+        35,
+        611
+      ]
+    ],
+    "precision_Low": 0.8891472868217054,
+    "recall_Low": 0.8663141993957704,
+    "f1_Low": 0.8775822494261668,
+    "precision_Moderate": 0.8991643454038997,
+    "recall_Moderate": 0.8800436205016358,
+    "f1_Moderate": 0.8895012400110223,
+    "precision_High": 0.8381344307270233,
+    "recall_High": 0.9314024390243902,
+    "f1_High": 0.8823104693140794
+  },
+  "latency": {
+    "mean_s": 0.034755169319987546,
+    "p95_s": 0.039338959100120974,
+    "max_s": 0.04728442600003291
+  },
+  "trained_on": "synthetic DDXPlus-style dataset (no real patient data)"
+}
